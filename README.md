@@ -38,7 +38,7 @@ Expected result: `18 tests passed`.
 1. On the front screen tap "Continue my basket" button.
 2. Choose a store type at the top: "Grocery", "Mini-mart" or "Sari-sari". Prices change per store.
 3. Tap the yellow "Budget" button to set your budget.
-4. Start to browse the shelves and tap "＋ Add" to add the product. Use "− or +" to change quantity.
+4. Tap a "Start fast" to get a bundle or you can browse the shelves and tap "＋ Add" to add the product. Use "− or +" to change quantity.
 5. The bar at the bottom shows your total and how much budget is left.
 6. Tap "🧾 View list" to see:
    - whether the basket fits the budget,
