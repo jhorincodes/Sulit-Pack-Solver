@@ -1,0 +1,811 @@
+/* ==========================================================================
+   Pabili — stylesheet
+   Sections: 1 Tokens · 2 Base · 3 Buttons & chips · 4 Front screen
+             5 App header · 6 Product list · 7 Dock · 8 Dialogs & sheet · 9 Misc
+   ========================================================================== */
+
+/* 1. Design tokens ------------------------------------------------------- */
+:root {
+  /* core palette */
+  --bg: #F3F8FF;
+  --ink: #26324A;
+  --muted: #55637F;
+  --line: #D9E4F2;
+  --primary: #3F5FA8;
+  --stripe: #F4A9BC;          /* awning stripes */
+
+  /* pastel fills, each with a matching darker edge */
+  --sun: #FFE9A0;     --sun-edge: #E8C95C;
+  --sky: #CFE3FF;     --sky-edge: #8FB4EE;
+  --lilac: #E6DEFF;   --lilac-edge: #B3A2EE;
+  --mint: #D3F2E0;    --mint-edge: #8FD3AE;
+  --rose: #FFD9E2;    --rose-edge: #F0A3B7;
+
+  /* status colours */
+  --ok: #D3F2E0;
+  --bad: #FFD9E2;
+  --good-text: #1B5E3A;
+  --warn-bg: #FFEDAA;
+  --warn-text: #6B4E00;
+  --bad-text: #8A1F3A;
+
+  --font-body: Nunito, system-ui, sans-serif;
+  --font-display: "Baloo 2", Nunito, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* 2. Base ---------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.45 var(--font-body);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 { font-family: var(--font-display); }
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 12px 0;
+}
+
+input[type=search],
+input[type=number] {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.hint {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.hint--flush { margin: 0; }
+
+pre {
+  padding: 10px;
+  overflow-x: auto;
+  background: #F8F9F3;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: 12.5px/1.5 var(--font-mono);
+}
+
+details { margin-top: 12px; }
+
+summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+}
+
+/* 3. Buttons & chips ------------------------------------------------------ */
+
+/* Shared "pressed" feedback for every chunky pastel control */
+.btn:active, .add:active, .brand:active, .budchip:active,
+.chip:active, .bcard:active, .step button:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 9px 16px;
+  background: var(--sun);
+  color: var(--ink);
+  border: 2px solid var(--sun-edge);
+  border-bottom-width: 4px;
+  border-radius: 16px;
+  font-weight: 800;
+}
+.btn:disabled { opacity: .5; }
+
+.btn--alt {
+  background: var(--sky);
+  border: 1.5px solid var(--sky-edge);
+}
+.btn--block { width: 100%; }
+.btn--big {
+  width: 100%;
+  min-height: 58px;
+  font-size: 1.15rem;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid #CFDDEE;
+  border-bottom-width: 3px;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.chip[aria-pressed=true] {
+  background: var(--lilac);
+  border-color: var(--lilac-edge);
+  font-weight: 800;
+}
+
+/* 4. Front screen --------------------------------------------------------- */
+.front {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(160deg, #CFE3FF, #E6DEFF 55%, #FFD9E2);
+}
+
+.fcard {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 420px;
+  padding: 46px 24px 30px;
+  background: #fff;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(80, 90, 150, .2);
+}
+
+/* Striped awning on top of the front card and the app header */
+.fcard::before,
+.top::before {
+  content: "";
+  display: block;
+  height: 16px;
+  background: repeating-linear-gradient(90deg, var(--stripe) 0 24px, #fff 24px 48px);
+}
+.fcard::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.fcard h1 {
+  margin: 6px 0 2px;
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary);
+}
+
+.tagline {
+  margin: 0 0 18px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.front-label { margin-bottom: 6px; }
+
+.fine {
+  margin: 14px 0 0;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.bubble {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 8px 16px;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--lilac-edge);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: .92rem;
+  font-weight: 800;
+  transition: transform .15s;
+}
+.bubble.pop { transform: scale(1.06); }
+
+.cats {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.cat {
+  cursor: pointer;
+  outline: none;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bob 3.4s ease-in-out infinite;
+  transition: transform .18s;
+}
+.c2 { animation-delay: .4s; }
+.c3 { animation-delay: .8s; }
+.cat:hover,
+.cat:focus-visible {
+  transform: translateY(-7px) scale(1.04);
+  animation: none;
+}
+@keyframes bob { 50% { transform: translateY(-3px); } }
+
+.fchips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.fchips .chip {
+  background: var(--lilac);
+  border-color: var(--lilac-edge);
+}
+.fchips .chip:active { background: var(--ok); }
+
+/* 5. App header ----------------------------------------------------------- */
+#app { padding-bottom: 104px; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top);
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(80, 90, 150, .14);
+}
+/* Scalloped awning edge under the stripes */
+.top::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+  background: radial-gradient(circle at 12px 0, var(--stripe) 12px, transparent 12.5px) 0 0 / 48px 12px;
+}
+
+.topin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px 8px;
+}
+
+.brand,
+.budchip {
+  background: var(--sun);
+  color: var(--ink);
+  border: 2px solid var(--sun-edge);
+  border-bottom-width: 4px;
+}
+
+.brand {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+}
+
+.budchip {
+  flex: none;
+  min-height: 48px;
+  padding: 0 10px;
+  border-radius: 14px;
+  font-size: .7rem;
+  line-height: 1.15;
+  text-align: left;
+}
+.budchip b {
+  display: block;
+  font-size: 1rem;
+}
+
+.tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #E6EEF9;
+  border-radius: 14px;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 11px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: .84rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.tab small {
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.tab[aria-selected=true] {
+  background: var(--sky);
+  box-shadow: inset 0 0 0 2px var(--sky-edge);
+}
+
+.scroll {
+  display: flex;
+  gap: 8px;
+  padding: 0 12px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* 6. Product list --------------------------------------------------------- */
+.shead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 2px 6px;
+  font-weight: 800;
+}
+.shead b {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+.shead span {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.list {
+  padding: 2px 12px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 0 var(--line), 0 8px 20px rgba(80, 90, 150, .1);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.item:first-child { border-top: 0; }
+.item.on {
+  margin: 0 -12px;
+  padding: 11px 12px;
+  background: #FFF4CC;
+}
+.item b {
+  display: block;
+  line-height: 1.25;
+}
+.item small { color: var(--muted); }
+
+.price {
+  position: relative;
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 9px 1px 17px;
+  background: var(--sun);
+  color: var(--ink);
+  border-radius: 4px 10px 10px 4px;
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 800;
+}
+.price::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.add {
+  min-width: 76px;
+  min-height: 44px;
+  background: var(--sky);
+  color: var(--ink);
+  border: 2px solid var(--sky-edge);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.step button {
+  width: 42px;
+  height: 42px;
+  color: var(--ink);
+  border: 2px solid;
+  border-bottom-width: 4px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.step button:first-child { background: var(--rose); border-color: var(--rose-edge); }
+.step button:last-child  { background: var(--mint); border-color: var(--mint-edge); }
+.step span {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.swapchip {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 40px;
+  padding: 4px 12px;
+  background: var(--mint);
+  color: var(--ink);
+  border: 2px solid var(--mint-edge);
+  border-bottom-width: 4px;
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 800;
+}
+
+/* "Start fast" bundles */
+.empty {
+  padding: 14px;
+  background: #fff;
+  border: 2px dashed var(--lilac-edge);
+  border-radius: 16px;
+}
+.empty h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.bundles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.bcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 92px;
+  padding: 6px;
+  color: var(--ink);
+  border: 2px solid;
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  line-height: 1.2;
+}
+.bcard b { font-family: var(--font-display); }
+.bcard small {
+  font-weight: 700;
+  color: var(--muted);
+}
+.bcard:nth-child(1) { background: #FFEDAA;      border-color: var(--sun-edge); }
+.bcard:nth-child(2) { background: var(--lilac); border-color: var(--lilac-edge); }
+.bcard:nth-child(3) { background: var(--mint);  border-color: var(--mint-edge); }
+.bi {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+/* 7. Dock (bottom bar) ---------------------------------------------------- */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 3px solid var(--sky);
+  box-shadow: 0 -8px 24px rgba(80, 90, 150, .16);
+}
+.dock > * {
+  max-width: 616px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.dockbtn {
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+
+.meter {
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: #E6EEF9;
+  border-radius: 9px;
+}
+.meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--c, #15803D);
+  transition: width .2s, background .2s;
+}
+
+#dockMsg {
+  display: block;
+  margin-top: 4px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--c, #15803D);
+}
+
+/* 8. Dialogs & the "Your list" sheet ----------------------------------------- */
+dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  border: 0;
+  border-radius: 22px 22px 0 0;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog::backdrop { background: rgba(22, 36, 27, .55); }
+
+dialog.mini {
+  width: 92%;
+  max-width: 380px;
+  margin: auto;
+  padding: 18px;
+  background: #fff;
+  border-radius: 22px;
+}
+.dialog-title { margin: 0 0 10px; }
+
+.qa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.shdr {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--sky);
+}
+.shdr h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.shdr .btn--alt {
+  background: var(--rose);
+  border-color: var(--rose-edge);
+}
+
+.sbody {
+  flex: 1;
+  min-height: 0;
+  padding: 4px 14px 24px;
+  overflow-y: auto;
+}
+
+.card {
+  margin-top: 12px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 0 var(--line), 0 6px 16px rgba(80, 90, 150, .09);
+}
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.msg {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.msg.ok   { background: var(--ok);      color: var(--good-text); }
+.msg.warn { background: var(--warn-bg); color: var(--warn-text); }
+.msg.bad  { background: var(--bad);     color: var(--bad-text); }
+
+.store {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+}
+.store b { font-family: var(--font-display); }
+.store.best {
+  background: var(--mint);
+  border-color: var(--mint-edge);
+}
+.store.cur { outline: 2px solid var(--primary); }
+
+.swap {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.swap:first-of-type { border-top: 0; }
+.swap .hint { margin: 2px 0 6px; }
+.swap .btn--alt {
+  background: var(--mint);
+  border-color: var(--mint-edge);
+}
+.swap-all { margin-top: 10px; }
+.save {
+  font-weight: 800;
+  color: #1E8E4E;
+}
+
+.chk {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.chk:first-of-type { border-top: 0; }
+.chk input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--primary);
+}
+.chk.done b {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.acts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.acts .btn {
+  min-height: 50px;
+  background: var(--rose);
+  border-color: var(--rose-edge);
+  font-size: 1rem;
+}
+
+/* Copy / share status line and footer */
+.sstat {
+  padding: 8px 14px 0;
+  background: #fff;
+  border-top: 2px solid var(--line);
+  font-size: .92rem;
+  font-weight: 800;
+}
+.sstat:empty { display: none; }
+.sstat.ok  { color: var(--good-text); }
+.sstat.bad { color: var(--bad-text); }
+.sstat textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  color: var(--ink);
+  border: 2px solid var(--lilac-edge);
+  border-radius: 12px;
+  font: 14px/1.4 var(--font-mono);
+}
+
+.sfoot {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 2px solid var(--line);
+}
+.sstat:not(:empty) + .sfoot { border-top: 0; }
+.sfoot .btn {
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+.sfoot .btn:first-child { background: var(--mint);  border-color: var(--mint-edge); }
+.sfoot .btn:last-child  { background: var(--lilac); border-color: var(--lilac-edge); }
+
+/* 9. Undo toast & reduced motion ---------------------------------------------- */
+#toast {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 112px;
+  z-index: 60;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  max-width: 616px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 14px;
+  font-weight: 700;
+}
+#toast.on { display: flex; }
+#toast button {
+  min-height: 36px;
+  padding: 0 8px;
+  color: var(--sun);
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
